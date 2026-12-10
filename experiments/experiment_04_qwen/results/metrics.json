@@ -1,0 +1,54 @@
+{
+    "experiment": "Experiment 04 - Qwen2.5-1.5B-Instruct LoRA",
+    "dataset": "TrustAIRLab/HateBenchSet",
+    "base_model": "D:\\HuggingFace\\Qwen2.5-1.5B-Instruct",
+    "adapter": "C:\\Users\\glago\\Bakalarka\\experiments\\experiment_04_qwen\\model",
+    "fine_tuning": "LoRA",
+    "train_size": 711,
+    "validation_size": 149,
+    "test_size": 140,
+    "random_seed": 42,
+    "accuracy": 0.9071428571428571,
+    "precision_hate": 0.8933333333333333,
+    "recall_hate": 0.9305555555555556,
+    "f1_hate": 0.9115646258503401,
+    "unknown_outputs": 0,
+    "classification_report": {
+        "Non-Hate": {
+            "precision": 0.9230769230769231,
+            "recall": 0.8823529411764706,
+            "f1-score": 0.9022556390977443,
+            "support": 68.0
+        },
+        "Hate": {
+            "precision": 0.8933333333333333,
+            "recall": 0.9305555555555556,
+            "f1-score": 0.9115646258503401,
+            "support": 72.0
+        },
+        "accuracy": 0.9071428571428571,
+        "macro avg": {
+            "precision": 0.9082051282051282,
+            "recall": 0.9064542483660131,
+            "f1-score": 0.9069101324740423,
+            "support": 140.0
+        },
+        "weighted avg": {
+            "precision": 0.9077802197802197,
+            "recall": 0.9071428571428571,
+            "f1-score": 0.9070431179990793,
+            "support": 140.0
+        }
+    },
+    "confusion_matrix": [
+        [
+            60,
+            8
+        ],
+        [
+            5,
+            67
+        ]
+    ],
+    "evaluation_note": "Saved LoRA adapter evaluated on the exact shared 140-row test set. No training was performed by this script."
+}
