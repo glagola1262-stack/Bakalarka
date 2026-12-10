@@ -16,3 +16,9 @@ data/*
 experiments/**/results/predictions.csv
 experiments/**/results/misclassified.csv
 
+# Trained model weights and checkpoints
+experiments/**/model/
+experiments/**/checkpoint-*/
+
+# Temporary files
+*.log

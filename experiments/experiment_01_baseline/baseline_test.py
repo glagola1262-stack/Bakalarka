@@ -105,14 +105,43 @@ plt.savefig(
 
 plt.close()
 
-print("\n[3] Selecting sample")
 
-sample_size = min(SAMPLE_SIZE, len(df))
+print("\n[3] Selecting balanced sample")
 
-sample = df.sample(
-    n=sample_size,
+# Zistenie počtu záznamov pre každú triedu
+class_counts = df["hate_label"].value_counts()
+
+print("Available samples per class:")
+print(class_counts)
+
+samples_per_class = min(
+    SAMPLE_SIZE // 2,
+    class_counts.get(0, 0),
+    class_counts.get(1, 0)
+)
+
+non_hate_sample = df[df["hate_label"] == 0].sample(
+    n=samples_per_class,
+    random_state=SEED
+)
+
+hate_sample = df[df["hate_label"] == 1].sample(
+    n=samples_per_class,
+    random_state=SEED
+)
+
+# Spojenie oboch tried
+sample = pd.concat(
+    [non_hate_sample, hate_sample]
+).sample(
+    frac=1,
     random_state=SEED
 ).reset_index(drop=True)
+
+print("Selected samples:", len(sample))
+print("Balanced class distribution:")
+print(sample["hate_label"].value_counts().sort_index())
+
 
 texts = sample["text"].astype(str).tolist()
 y_true = sample["hate_label"].tolist()
@@ -138,7 +167,16 @@ id2label = {
     for k, v in model.config.id2label.items()
 }
 
-print("Model labels:", id2label)
+print("\nDATASET LABEL EXAMPLES:")
+
+for label in sorted(df["hate_label"].unique()):
+    print(f"\nLabel {label}:")
+
+    examples = df[df["hate_label"] == label]["text"].head(3)
+
+    for i, text in enumerate(examples, 1):
+        print(f"\nExample {i}:")
+        print(str(text)[:300])
 
 hate_id = next(
     (k for k, v in id2label.items()

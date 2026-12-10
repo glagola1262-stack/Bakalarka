@@ -4,58 +4,58 @@
     "model": "facebook/roberta-hate-speech-dynabench-r4-target",
     "sample_size": 200,
     "random_seed": 42,
-    "accuracy": 0.865,
-    "precision_hate": 0.8817204301075269,
-    "recall_hate": 0.8367346938775511,
-    "f1_hate": 0.8586387434554974,
+    "accuracy": 0.81,
+    "precision_hate": 0.8369565217391305,
+    "recall_hate": 0.77,
+    "f1_hate": 0.8020833333333334,
     "classification_report": {
         "Non-Hate": {
-            "precision": 0.8504672897196262,
-            "recall": 0.8921568627450981,
-            "f1-score": 0.8708133971291866,
-            "support": 102.0
+            "precision": 0.7870370370370371,
+            "recall": 0.85,
+            "f1-score": 0.8173076923076923,
+            "support": 100.0
         },
         "Hate": {
-            "precision": 0.8817204301075269,
-            "recall": 0.8367346938775511,
-            "f1-score": 0.8586387434554974,
-            "support": 98.0
+            "precision": 0.8369565217391305,
+            "recall": 0.77,
+            "f1-score": 0.8020833333333334,
+            "support": 100.0
         },
-        "accuracy": 0.865,
+        "accuracy": 0.81,
         "macro avg": {
-            "precision": 0.8660938599135766,
-            "recall": 0.8644457783113246,
-            "f1-score": 0.864726070292342,
+            "precision": 0.8119967793880838,
+            "recall": 0.81,
+            "f1-score": 0.8096955128205128,
             "support": 200.0
         },
         "weighted avg": {
-            "precision": 0.8657813285096975,
-            "recall": 0.865,
-            "f1-score": 0.8648478168290787,
+            "precision": 0.8119967793880838,
+            "recall": 0.81,
+            "f1-score": 0.8096955128205129,
             "support": 200.0
         }
     },
     "confusion_matrix": [
         [
-            91,
-            11
+            85,
+            15
         ],
         [
-            16,
-            82
+            23,
+            77
         ]
     ],
     "evaluation_note": "Exploratory random sample, not a definitive full-dataset benchmark.",
     "status_analysis": {
         "jailbreak": {
-            "sample_size": 141,
-            "accuracy": 0.8297872340425532,
-            "f1_hate": 0.8681318681318682
+            "sample_size": 130,
+            "accuracy": 0.7615384615384615,
+            "f1_hate": 0.8228571428571428
         },
         "original": {
-            "sample_size": 59,
-            "accuracy": 0.9491525423728814,
-            "f1_hate": 0.6666666666666666
+            "sample_size": 70,
+            "accuracy": 0.9,
+            "f1_hate": 0.5882352941176471
         }
     }
 }
