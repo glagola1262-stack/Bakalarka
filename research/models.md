@@ -148,17 +148,77 @@ Ide o pilotný experiment založený na vzorke 1 000 textov a jednej tréningove
 - [ ] Opätovné vyhodnotenie RoBERTa a DeBERTa na spoločnom testovacom súbore.
 - [ ] Experiment zopakovaný s viacerými epochami alebo optimalizovanými parametrami.
 
-## 3. ModernBERT-base — plánovaný kandidát
+## 3. ModernBERT-base — Experiment 03
 
 **Model:** `answerdotai/ModernBERT-base`
 
 **Typ:** Encoder
 
-**Plánované využitie:** Porovnanie modernej encoder architektúry pri klasifikácii textu.
+**Zdroj:** https://huggingface.co/answerdotai/ModernBERT-base
 
-**Stav:** Kandidát na experimentálne testovanie. Baseline ani fine-tuning v rámci projektu zatiaľ neboli vykonané.
+### Charakteristika a cieľ
 
-Pred použitím treba overiť model card, licenciu, požiadavky na pamäť a kompatibilitu s tréningovým prostredím.
+ModernBERT-base bola vybraná ako tretia encoder architektúra na klasifikáciu textov Hate a Non-Hate. V Experimente 03 bol model dodatočne trénovaný (fine-tuning) na datasete HateBenchSet.
+
+### Experiment 03 — Fine-tuning
+
+- **Dataset:** `TrustAIRLab/HateBenchSet`
+- **Vybraná vzorka:** 1 000 textov
+- **Train:** 711 záznamov
+- **Validation:** 149 záznamov
+- **Test:** 140 záznamov
+- **Random seed:** 42
+- **Epochs:** 1
+- **Batch size:** 4
+- **Max sequence length:** 128
+- **Learning rate:** `1e-5`
+- **Device:** CPU
+- **Numerical precision:** float32
+
+### Výsledky na testovacej množine
+
+| Metrika | Výsledok |
+|---|---:|
+| Accuracy | 82,86 % |
+| Precision (Hate) | 79,27 % |
+| Recall (Hate) | 90,28 % |
+| F1-score (Hate) | 84,42 % |
+| Správne predikcie | 116 / 140 |
+| Nesprávne predikcie | 24 / 140 |
+
+### Confusion Matrix
+
+| Skutočná trieda | Predikcia Non-Hate | Predikcia Hate |
+|---|---:|---:|
+| Non-Hate | 51 | 17 |
+| Hate | 7 | 65 |
+
+### Tréningový priebeh
+
+| Metrika po 1. epoche | Výsledok |
+|---|---:|
+| Training loss | 0,4474 |
+| Validation loss | 0,3761 |
+| Validation accuracy | 86,58 % |
+| Validation F1 (Hate) | 86,11 % |
+
+### Interpretácia a obmedzenia
+
+ModernBERT-base dosiahol F1-score 84,42 % a Recall 90,28 % pre triedu Hate. Model správne identifikoval 65 zo 72 textov Hate. Zároveň 17 textov Non-Hate nesprávne klasifikoval ako Hate, čo sa prejavilo nižšou hodnotou Precision (79,27 %).
+
+Ide o pilotný experiment na vzorke 1 000 textov a s jednou tréningovou epochou. Výsledky sú predbežné a nepredstavujú finálny benchmark. Priame porovnanie s RoBERTa a DeBERTa zatiaľ nie je definitívne, pretože treba overiť, či boli použité presne tie isté záznamy v testovacích množinách a rovnaký protokol vyhodnotenia.
+
+### Stav
+
+- [x] Model identifikovaný a načítaný.
+- [x] Tokenizer úspešne načítaný.
+- [x] Vyvážená vzorka pripravená.
+- [x] Train/validation/test rozdelenie vytvorené.
+- [x] Fine-tuning dokončený.
+- [x] Model, metriky, predikcie a grafy uložené v Experiment 03.
+- [ ] Vykonaná podrobná analýza chybných predikcií.
+- [ ] Overená identita záznamov v testovacích množinách všetkých troch encoder modelov.
+- [ ] Vykonané spoločné vyhodnotenie encoder modelov na jednom testovacom súbore.
 
 ## 4. Qwen2.5-1.5B-Instruct — kandidát na LLM fine-tuning
 
@@ -174,14 +234,16 @@ Pred použitím treba overiť licenciu, model card, hardvérové požiadavky, sp
 
 ## 6. Predbežné porovnanie modelov
 
-| Model | Typ | Stav v projekte | Plán |
+| Model | Typ | Stav v projekte | Výsledok / plán |
 |---|---|---|---|
-| RoBERTa Dynabench R4 Target | Encoder | Baseline inferencia dokončená | Audit baseline; spoločné testovanie |
-| DeBERTa-v3-base | Encoder | Pilotný fine-tuning dokončený | Spoločné testovanie a ďalšia optimalizácia |
-| ModernBERT-base | Encoder | Kandidát | Baseline a prípadný fine-tuning |
-| Qwen2.5-1.5B-Instruct | LLM | Kandidát | Fine-tuning, prednostne LoRA/QLoRA |
+| RoBERTa Dynabench R4 Target | Encoder | Baseline inferencia dokončená | F1 80,21 % na vyváženej vzorke 200 textov |
+| DeBERTa-v3-base | Encoder | Pilotný fine-tuning dokončený | F1 89,47 % na testovacej vzorke 140 textov |
+| ModernBERT-base | Encoder | Pilotný fine-tuning dokončený | F1 84,42 % na testovacej vzorke 140 textov |
+| Qwen2.5-1.5B-Instruct | LLM | Kandidát | Plánovaný fine-tuning, prednostne LoRA/QLoRA |
 
-Zoznam je predbežný. Cieľom je porovnať približne 4–6 modelov vrátane RoBERTa a ďalších encoder modelov. Vedúci požaduje zahrnúť aj LLM a fine-tuneovať aspoň jeden LLM. Nie je potrebné fine-tune-ovať všetkých kandidátov, ak to neumožnia hardvérové zdroje.
+Finálny rozsah práce zahŕňa štyri modely: RoBERTa a tri ďalšie modely (DeBERTa-v3-base, ModernBERT-base a Qwen2.5-1.5B-Instruct). Llama-3.2-1B-Instruct nie je súčasťou aktuálneho plánu. Požiadavka zahrnúť LLM a fine-tune-ovať aspoň jeden LLM bude pokrytá experimentom s Qwen2.5-1.5B-Instruct, ak to umožnia dostupné hardvérové zdroje.
+
+**Poznámka k porovnaniu:** Uvedené F1-score pochádzajú z pilotných behov a z rôznych experimentálnych nastavení. Nemožno ich zatiaľ považovať za definitívny rebríček modelov. Pred záverečným porovnaním treba overiť identitu testovacích záznamov, mapovanie tried a rovnaký spôsob výpočtu metrík. Najmä výsledok RoBERTa je baseline inferencia, zatiaľ čo DeBERTa a ModernBERT boli fine-tunované.
 
 ## 7. Pravidlá porovnávania
 
@@ -197,10 +259,9 @@ Zoznam je predbežný. Cieľom je porovnať približne 4–6 modelov vrátane Ro
 ## 8. Ďalšie kroky
 
 1. Dokončiť audit Experiment 01 vrátane mapovania štítkov a metodiky výberu vzorky.
-2. Pripraviť a zdokumentovať spoločnú testovaciu množinu pre porovnanie RoBERTa a DeBERTa.
-3. Vyhodnotiť oba modely na tej istej testovacej množine.
-4. Vykonať podrobnú analýzu chybných predikcií, vrátane rozdelenia `original` a `jailbreak`, ak je to možné.
-5. Overiť hardvérové zdroje a kompatibilitu ModernBERT.
-6. Spustiť ďalší encoder experiment s ModernBERT-base.
-7. Vykonať fine-tuning modelu Qwen2.5-1.5B-Instruct, ak to umožnia dostupné hardvérové zdroje.
-8. Porovnať výsledky Qwen s encoder modelmi.
+2. Overiť, či DeBERTa a ModernBERT použili totožné záznamy v testovacej množine; podľa potreby pripraviť spoločný testovací súbor pre RoBERTa, DeBERTa a ModernBERT.
+3. Vyhodnotiť tri encoder modely na rovnakých testovacích textoch a rovnakou definíciou tried.
+4. Vykonať podrobnú analýzu chybných predikcií, vrátane rozdelenia `original` a `jailbreak`, ak sú tieto údaje dostupné.
+5. Overiť model card, licenciu, hardvérové požiadavky a kompatibilitu Qwen2.5-1.5B-Instruct s dostupným prostredím.
+6. Vykonať fine-tuning Qwen2.5-1.5B-Instruct, prednostne pomocou LoRA/QLoRA, ak to umožnia dostupné hardvérové zdroje.
+7. Vyhodnotiť Qwen podľa rovnakých metrík a porovnať ho s encoder modelmi; výsledky jasne oddeliť podľa použitého testovacieho protokolu.
