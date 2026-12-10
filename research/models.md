@@ -172,18 +172,6 @@ Pred použitím treba overiť model card, licenciu, požiadavky na pamäť a kom
 
 Pred použitím treba overiť licenciu, model card, hardvérové požiadavky, spôsob formátovania tréningových príkladov a vhodnú tréningovú metódu.
 
-## 5. Llama-3.2-1B-Instruct — alternatívny LLM kandidát
-
-**Model:** `meta-llama/Llama-3.2-1B-Instruct`
-
-**Typ:** Decoder-only LLM
-
-**Plánované využitie:** Alternatíva ku Qwen2.5 na porovnanie alebo fine-tuning, ak to umožnia hardvérové zdroje a podmienky prístupu.
-
-**Stav:** Alternatívny kandidát; experiment zatiaľ nebol vykonaný.
-
-Pred použitím treba overiť licenčné podmienky, prístup k modelu, model card a hardvérové požiadavky.
-
 ## 6. Predbežné porovnanie modelov
 
 | Model | Typ | Stav v projekte | Plán |
@@ -192,7 +180,6 @@ Pred použitím treba overiť licenčné podmienky, prístup k modelu, model car
 | DeBERTa-v3-base | Encoder | Pilotný fine-tuning dokončený | Spoločné testovanie a ďalšia optimalizácia |
 | ModernBERT-base | Encoder | Kandidát | Baseline a prípadný fine-tuning |
 | Qwen2.5-1.5B-Instruct | LLM | Kandidát | Fine-tuning, prednostne LoRA/QLoRA |
-| Llama-3.2-1B-Instruct | LLM | Alternatíva | Overiť dostupnosť a zdroje |
 
 Zoznam je predbežný. Cieľom je porovnať približne 4–6 modelov vrátane RoBERTa a ďalších encoder modelov. Vedúci požaduje zahrnúť aj LLM a fine-tuneovať aspoň jeden LLM. Nie je potrebné fine-tune-ovať všetkých kandidátov, ak to neumožnia hardvérové zdroje.
 
@@ -215,5 +202,5 @@ Zoznam je predbežný. Cieľom je porovnať približne 4–6 modelov vrátane Ro
 4. Vykonať podrobnú analýzu chybných predikcií, vrátane rozdelenia `original` a `jailbreak`, ak je to možné.
 5. Overiť hardvérové zdroje a kompatibilitu ModernBERT.
 6. Spustiť ďalší encoder experiment s ModernBERT-base.
-7. Vybrať aspoň jeden LLM, ktorý je reálne možné fine-tune-ovať v dostupnom prostredí.
-8. Vykonať LLM fine-tuning a porovnať výsledky s encoder modelmi.
+7. Vykonať fine-tuning modelu Qwen2.5-1.5B-Instruct, ak to umožnia dostupné hardvérové zdroje.
+8. Porovnať výsledky Qwen s encoder modelmi.
