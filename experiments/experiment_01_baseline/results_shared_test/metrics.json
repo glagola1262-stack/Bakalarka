@@ -1,0 +1,49 @@
+{
+    "experiment": "Experiment 01 - RoBERTa shared test evaluation",
+    "dataset": "TrustAIRLab/HateBenchSet",
+    "model": "facebook/roberta-hate-speech-dynabench-r4-target",
+    "test_source": "Experiment 02 results/predictions.csv",
+    "sample_size": 140,
+    "accuracy": 0.8428571428571429,
+    "precision_hate": 0.9032258064516129,
+    "recall_hate": 0.7777777777777778,
+    "f1_hate": 0.835820895522388,
+    "classification_report": {
+        "Non-Hate": {
+            "precision": 0.7948717948717948,
+            "recall": 0.9117647058823529,
+            "f1-score": 0.8493150684931506,
+            "support": 68.0
+        },
+        "Hate": {
+            "precision": 0.9032258064516129,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.835820895522388,
+            "support": 72.0
+        },
+        "accuracy": 0.8428571428571429,
+        "macro avg": {
+            "precision": 0.8490488006617039,
+            "recall": 0.8447712418300654,
+            "f1-score": 0.8425679820077694,
+            "support": 140.0
+        },
+        "weighted avg": {
+            "precision": 0.8505967151128441,
+            "recall": 0.8428571428571429,
+            "f1-score": 0.842375208108187,
+            "support": 140.0
+        }
+    },
+    "confusion_matrix": [
+        [
+            62,
+            6
+        ],
+        [
+            16,
+            56
+        ]
+    ],
+    "evaluation_note": "RoBERTa inference on the exact 140 test examples used in Experiment 02 and Experiment 03."
+}
