@@ -173,10 +173,22 @@ for index, text in enumerate(test_df["text"].tolist(), 1):
     print(f"Processed {index}/{len(test_df)}: prediction={prediction}, output={raw_output!r}")
 
 y_true = test_df["hate_label"].tolist()
-y_pred = [p if p in (0, 1) else 0 for p in predictions]
-accuracy = accuracy_score(y_true, predictions)
+
+unknown_count = sum(p == -1 for p in predictions)
+
+y_pred = [
+    p if p in (0, 1) else 0
+    for p in predictions
+]
+
+accuracy = accuracy_score(y_true, y_pred)
+
 precision, recall, f1, _ = precision_recall_fscore_support(
-    y_true, y_pred, average="binary", pos_label=1, zero_division=0
+    y_true,
+    y_pred,
+    average="binary",
+    pos_label=1,
+    zero_division=0
 )
 report = classification_report(
     y_true, y_pred, labels=[0, 1],

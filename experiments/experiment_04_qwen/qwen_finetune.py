@@ -25,7 +25,7 @@ from sklearn.metrics import (
 # 1. Nastavenia experimentu
 SEED = 42
 MAX_PER_CLASS = 500
-EPOCHS = 1
+EPOCHS = 2
 BATCH_SIZE = 1
 GRADIENT_ACCUMULATION_STEPS = 8
 MAX_LENGTH = 256
